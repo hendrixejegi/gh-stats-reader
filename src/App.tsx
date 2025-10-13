@@ -1,7 +1,18 @@
-// Import everything needed to use the `useQuery` hook
-import { gql, type TypedDocumentNode } from "@apollo/client";
+import React from "react";
+
+import {
+  GET_PROFILE_HEALTH,
+  GET_ACTIVITY,
+  GET_CODE_BREAKDOWN,
+  GET_APP_HEALTH,
+  GET_LOC_STATS,
+  GET_USER_ID,
+} from "./graphql/queries";
 import { useQuery } from "@apollo/client/react";
 
 export default function App() {
-  return <div>app</div>;
+  const { data } = useQuery(GET_APP_HEALTH);
+
+  console.log(data?.rateLimit);
+  return <div className="min-h-screen">app</div>;
 }

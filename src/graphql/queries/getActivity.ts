@@ -1,0 +1,43 @@
+import { gql, type TypedDocumentNode } from "@apollo/client";
+
+type GetCoreActivityAndContributionsQuery = {
+  user: {
+    contributionsCollection: {
+      totalCommitContributions: number;
+      contributionCalendar: {
+        weeks: {
+          contributionDays: {
+            date: string;
+            contributionCount: number;
+            color: string;
+          }[];
+        };
+      };
+    };
+  };
+};
+
+type GetCoreActivityAndContributionsQueryVariables = Record<string, string>;
+
+export const GET_ACTIVITY: TypedDocumentNode<
+  GetCoreActivityAndContributionsQuery,
+  GetCoreActivityAndContributionsQueryVariables
+> = gql`
+  query GetActivity($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      contributionsCollection(from: $from, to: $to) {
+        totalCommitContributions
+        totalPullRequestContributions
+        contributionCalendar {
+          weeks {
+            contributionDays {
+              color
+              contributionCount
+              date
+            }
+          }
+        }
+      }
+    }
+  }
+`;
