@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+:root {
+  --primary-100: #edf7fc;
+  --primary-200: #50b8e7;
+}
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+}

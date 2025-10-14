@@ -1,0 +1,18 @@
+@reference "./index.css";
+
+.search_box {
+  @apply flex h-12 justify-center rounded-full bg-white px-3 shadow-lg;
+}
+
+.search_box input {
+  @apply mr-4 w-3xs border-0 outline-0 transition-all duration-150 ease-out;
+}
+
+.search_box:hover input,
+.search_box input:focus {
+  @apply w-xs;
+}
+
+.search_box button {
+  @apply cursor-pointer;
+}
