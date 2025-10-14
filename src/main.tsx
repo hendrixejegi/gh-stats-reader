@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { BrowserRouter, Routes, Route } from "react-router";
 import App from "./App.tsx";
 
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
@@ -18,8 +19,12 @@ const client = new ApolloClient({
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ApolloProvider client={client}>
-      <App />
-    </ApolloProvider>
-  </StrictMode>
+    <BrowserRouter>
+      <ApolloProvider client={client}>
+        <Routes>
+          <Route path="/" Component={App} />
+        </Routes>
+      </ApolloProvider>
+    </BrowserRouter>
+  </StrictMode>,
 );
