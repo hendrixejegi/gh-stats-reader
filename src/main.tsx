@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { BrowserRouter, Routes, Route } from "react-router";
 import App from "./App.tsx";
+import StatsPage from "./pages/StatsPage.tsx";
 
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
@@ -23,6 +24,7 @@ createRoot(document.getElementById("root")!).render(
       <ApolloProvider client={client}>
         <Routes>
           <Route path="/" Component={App} />
+          <Route path="/user-stats/:login" Component={StatsPage} />
         </Routes>
       </ApolloProvider>
     </BrowserRouter>

@@ -1,6 +1,6 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 
-type GetProfileHealthAndEngagementQuery = {
+type GetProfileAndEngagementHealthQuery = {
   user: {
     name: string;
     login: string;
@@ -18,11 +18,11 @@ type GetProfileHealthAndEngagementQuery = {
   };
 };
 
-type GetProfileHealthAndEngagementQueryVariables = Record<string, string>;
+type GetProfileAndEngagementHealthQueryVariables = Record<string, string>;
 
 export const GET_PROFILE_HEALTH: TypedDocumentNode<
-  GetProfileHealthAndEngagementQuery,
-  GetProfileHealthAndEngagementQueryVariables
+  GetProfileAndEngagementHealthQuery,
+  GetProfileAndEngagementHealthQueryVariables
 > = gql`
   query GetProfileHealth($login: String!) {
     user(login: $login) {

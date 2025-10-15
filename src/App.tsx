@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useMemo } from "react";
+import { Link } from "react-router";
 
 import { useLazyQuery } from "@apollo/client/react";
 import { GET_USERS_LIST } from "./graphql/queries/getUsersList";
@@ -104,9 +105,12 @@ const SearchResults = React.memo(({ result }: { result: SearchResult }) => (
           <div className="space-y-1">
             <p className="font-semibold">{user.name}</p>
             <p className="text-sm">{user.login}</p>
-            <button className="bg-primary-200 cursor-pointer rounded-lg px-2 py-1">
+            <Link
+              to={`/user-stats/${user.login}`}
+              className="bg-primary-200 cursor-pointer rounded-lg px-2 py-1"
+            >
               View
-            </button>
+            </Link>
           </div>
         </div>
       ))}
