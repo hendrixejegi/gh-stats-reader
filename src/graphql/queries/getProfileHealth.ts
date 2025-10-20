@@ -1,6 +1,6 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 
-type GetProfileAndEngagementHealthQuery = {
+export type GetProfileAndEngagementHealthQuery = {
   user: {
     name: string;
     login: string;
