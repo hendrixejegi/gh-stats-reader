@@ -15,7 +15,13 @@ const client = new ApolloClient({
       authorization: "Bearer " + import.meta.env.VITE_GITHUB_PAT,
     },
   }),
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache({
+    typePolicies: {
+      User: {
+        keyFields: [],
+      },
+    },
+  }),
 });
 
 createRoot(document.getElementById("root")!).render(

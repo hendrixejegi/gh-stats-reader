@@ -9,7 +9,6 @@ export const ProfileHealth = function ({ login }: { login: string }) {
   const { data, loading } = useQuery(GET_PROFILE_HEALTH, {
     variables: { login },
   });
-
   const memoizedUser = useMemo(() => data?.user, [data?.user]);
 
   return (
@@ -32,9 +31,6 @@ export const ProfileHealth = function ({ login }: { login: string }) {
             </div>
           </div>
           <div>
-            <h2 className="mb-8 text-2xl font-semibold">
-              Profile & Engagement Health
-            </h2>
             <div className="grid grid-cols-3 gap-8">
               <KpiCard
                 title="Followers"

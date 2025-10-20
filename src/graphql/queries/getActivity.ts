@@ -4,6 +4,7 @@ type GetCoreActivityAndContributionsQuery = {
   user: {
     contributionsCollection: {
       totalCommitContributions: number;
+      totalPullRequestContributions: number;
       contributionCalendar: {
         weeks: {
           contributionDays: {
@@ -11,13 +12,16 @@ type GetCoreActivityAndContributionsQuery = {
             contributionCount: number;
             color: string;
           }[];
-        };
+        }[];
       };
     };
   };
 };
 
 type GetCoreActivityAndContributionsQueryVariables = Record<string, string>;
+
+export type ContributionCalendarWeek =
+  GetCoreActivityAndContributionsQuery["user"]["contributionsCollection"]["contributionCalendar"]["weeks"][0];
 
 export const GET_ACTIVITY: TypedDocumentNode<
   GetCoreActivityAndContributionsQuery,
