@@ -24,6 +24,10 @@ export const CoreActivity = ({ login }: { login: string }) => {
   });
   const memoizedUser = useMemo(() => data?.user, [data?.user]);
 
+  const totalContributions =
+    (memoizedUser?.contributionsCollection.totalCommitContributions ?? 0) +
+    (memoizedUser?.contributionsCollection.totalPullRequestContributions ?? 0);
+
   const highestContributionStreak =
     memoizedUser &&
     calcHighestStreak(
@@ -56,35 +60,52 @@ export const CoreActivity = ({ login }: { login: string }) => {
     <>
       {memoizedUser && (
         <>
-          <div>
-            <div className="grid grid-cols-3 gap-8">
-              <KpiCard
-                title="Total Commit Contributions"
-                body={
-                  memoizedUser.contributionsCollection.totalCommitContributions
-                }
-              />
-              <KpiCard
-                title="Total Pull Request Contributions"
-                body={
-                  memoizedUser.contributionsCollection
-                    .totalPullRequestContributions
-                }
-              />
-              <KpiCard
-                title="Highest Contribution Streak"
-                body={highestContributionStreak ?? 0}
-              />
+          <div className="flex grow flex-col gap-4">
+            <h2 className="text-text-950 text-2xl font-semibold">
+              Total Contributions: {totalContributions}
+            </h2>
+            <div className="flex grow items-stretch gap-4 *:basis-1/3">
+              <div className="bg-secondary-50 rounded-xl">
+                <p className="text-text-950 flex h-full flex-col items-center justify-center gap-4">
+                  <span>Commit Contributions:</span>
+                  <span className="text-4xl font-semibold">
+                    {
+                      memoizedUser.contributionsCollection
+                        .totalCommitContributions
+                    }
+                  </span>
+                </p>
+              </div>
+              <div className="bg-secondary-50 rounded-xl">
+                <p className="text-text-950 flex h-full flex-col items-center justify-center gap-4">
+                  <span>Pull Request Contributions:</span>
+                  <span className="text-4xl font-semibold">
+                    {
+                      memoizedUser.contributionsCollection
+                        .totalPullRequestContributions
+                    }
+                  </span>
+                </p>
+              </div>
+              <div className="bg-secondary-50 rounded-xl">
+                <p className="text-text-950 flex h-full flex-col items-center justify-center gap-4">
+                  <span>Highest Contribution Streak:</span>
+                  <span className="text-4xl font-semibold">
+                    {highestContributionStreak ?? 0}
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
-          <div className="w-fit">
+
+          {/* <div className="w-fit">
             <HeatMap
               weeks={
                 memoizedUser.contributionsCollection.contributionCalendar.weeks
               }
             />
             <Doughnut data={doughnutData} />
-          </div>
+          </div> */}
         </>
       )}
     </>

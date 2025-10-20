@@ -3,8 +3,6 @@ import React, { useMemo } from "react";
 import { useQuery } from "@apollo/client/react";
 import { GET_PROFILE_HEALTH } from "../../graphql/queries";
 
-import KpiCard from "../KpiCard";
-
 export const ProfileHealth = function ({ login }: { login: string }) {
   const { data, loading } = useQuery(GET_PROFILE_HEALTH, {
     variables: { login },
@@ -15,35 +13,41 @@ export const ProfileHealth = function ({ login }: { login: string }) {
     <>
       {loading && <div>Loading...</div>}
       {memoizedUser && (
-        <div>
-          <div className="mb-8 space-y-2">
+        <div className="bg-background-50 basis-sm rounded-xl p-4">
+          <figure className="mb-4 flex flex-col items-center">
             <img
-              src={memoizedUser?.avatarUrl}
-              alt={memoizedUser.name}
+              src={memoizedUser.avatarUrl}
               width={128}
               height={128}
-              className="rounded-full"
+              className="mb-2 rounded-full"
             />
-            <div className="flex flex-col gap-1">
-              <p className="text-sm">@{memoizedUser.login}</p>
-              <p className="text-lg font-semibold">{memoizedUser.name}</p>
-              <p>{memoizedUser.location}</p>
+            <figcaption>
+              <span className="text-text-700 text-sm" aria-hidden="true">
+                @{memoizedUser.login}
+              </span>
+              <span className="text-text-950 block font-semibold">
+                {memoizedUser.name}
+              </span>
+            </figcaption>
+          </figure>
+          <div className="flex justify-between">
+            <div className="text-text-950">
+              <span className="block font-semibold">
+                {memoizedUser.followers.totalCount}
+              </span>
+              <span>followers</span>
             </div>
-          </div>
-          <div>
-            <div className="grid grid-cols-3 gap-8">
-              <KpiCard
-                title="Followers"
-                body={memoizedUser.followers.totalCount}
-              />
-              <KpiCard
-                title="Following"
-                body={memoizedUser.following.totalCount}
-              />
-              <KpiCard
-                title="Organizations"
-                body={memoizedUser.organizations.totalCount}
-              />
+            <div className="text-text-950">
+              <span className="block font-semibold">
+                {memoizedUser.following.totalCount}
+              </span>
+              <span>following</span>
+            </div>
+            <div className="text-text-950">
+              <span className="block font-semibold">
+                {memoizedUser.organizations.totalCount}
+              </span>
+              <span>organizations</span>
             </div>
           </div>
         </div>

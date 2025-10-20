@@ -8,9 +8,11 @@ export default function StatsPage() {
 
   return (
     login && (
-      <main className="bg-primary-100 font-inter min-h-screen space-y-8 p-8">
-        <ProfileHealth login={login} />
-        <CoreActivity login={login} />
+      <main className="font-noto mx-auto min-h-screen max-w-7xl space-y-4 bg-white p-4">
+        <div className="flex items-stretch gap-4">
+          <ProfileHealth login={login} />
+          <CoreActivity login={login} />
+        </div>
       </main>
     )
   );

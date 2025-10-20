@@ -35,7 +35,7 @@ export default function App() {
   const memoizedResult = useMemo(() => data?.search, [data?.search]);
 
   return (
-    <div className="font-inter bg-primary-100 min-h-screen">
+    <div className="font-inter min-h-screen bg-white">
       <div className="space-y-8 p-8">
         <header className="flex flex-col items-center justify-center">
           <h1 className="mb-4 text-6xl font-bold">GitHub Stats Reader</h1>
