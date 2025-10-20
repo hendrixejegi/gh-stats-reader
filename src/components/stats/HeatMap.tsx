@@ -1,8 +1,8 @@
 import React from "react";
 
-import { cn } from "../../../lib/utils";
+import { cn } from "../../lib/utils";
 
-import type { ContributionCalendarWeek } from "../../../graphql/queries";
+import type { ContributionCalendarWeek } from "../../graphql/queries";
 
 /**
  * HeatMap
@@ -17,7 +17,11 @@ import type { ContributionCalendarWeek } from "../../../graphql/queries";
  *  - Positions cells using inline grid positioning (gridColumnStart / gridRowStart)
  *    to avoid generating dynamic Tailwind classes.
  */
-const HeatMap = ({ weeks = [] }: { weeks?: ContributionCalendarWeek[] }) => {
+export const HeatMap = ({
+  weeks = [],
+}: {
+  weeks?: ContributionCalendarWeek[];
+}) => {
   const weekCount = weeks.length || 0;
   const cellSize = 12;
   const gap = 4;
@@ -29,12 +33,25 @@ const HeatMap = ({ weeks = [] }: { weeks?: ContributionCalendarWeek[] }) => {
     gap: `${gap}px`,
     backgroundColor: "#ffffff",
     padding: "8px",
+    flexShrink: 0,
   };
 
-  return <div style={containerStyle}>{positionNode(weeks, cellSize)}</div>;
-};
+  const highestContributionStreak = calcHighestStreak(weeks);
 
-export default HeatMap;
+  return (
+    <div className="flex items-stretch gap-4">
+      <div style={containerStyle}>{positionNode(weeks, cellSize)}</div>
+      <div className="bg-secondary-50 grow rounded-xl">
+        <p className="text-text-950 flex h-full flex-col items-center justify-center gap-4">
+          <span>Highest Contribution Streak:</span>
+          <span className="text-4xl font-semibold">
+            {highestContributionStreak ?? 0}
+          </span>
+        </p>
+      </div>
+    </div>
+  );
+};
 
 function positionNode(weeks: ContributionCalendarWeek[], cellSize: number) {
   const nodes: React.ReactNode[] = [];
@@ -70,4 +87,25 @@ function positionNode(weeks: ContributionCalendarWeek[], cellSize: number) {
   }
 
   return nodes;
+}
+
+function calcHighestStreak(weeks: ContributionCalendarWeek[]) {
+  let currentCount = 0;
+  let highestCount = 0;
+
+  weeks.forEach((week) => {
+    const weekDays = week.contributionDays;
+
+    for (let i = 0, length = weekDays.length; i < length; i++) {
+      if (weekDays[i].contributionCount > 0) {
+        currentCount++;
+      } else {
+        highestCount =
+          currentCount > highestCount ? currentCount : highestCount;
+        currentCount = 0;
+      }
+    }
+  });
+
+  return highestCount;
 }

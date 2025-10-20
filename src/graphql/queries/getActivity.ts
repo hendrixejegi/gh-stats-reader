@@ -1,6 +1,6 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 
-type GetCoreActivityAndContributionsQuery = {
+export type GetCoreActivityAndContributionsQuery = {
   user: {
     contributionsCollection: {
       totalCommitContributions: number;
